@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../model/product_model.dart';
+import '../model/new_product_model.dart';
 
 class ProductBottomSheet extends StatelessWidget {
-  final ProductModel product;
+  final NewProductModel product;
 
   const ProductBottomSheet({super.key, required this.product});
 
-  static Future<void> show(BuildContext context, ProductModel product) {
+  static Future<void> show(BuildContext context, NewProductModel product) {
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -51,7 +51,9 @@ class ProductBottomSheet extends StatelessWidget {
                     child: AspectRatio(
                       aspectRatio: 1.2,
                       child: Image.network(
-                        product.imageUrl,
+                        product.images.isNotEmpty
+                            ? product.images.first
+                            : 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&q=80&w=400',
                         fit: BoxFit.cover,
                         errorBuilder: (context, error, stackTrace) {
                           return Container(
@@ -72,7 +74,7 @@ class ProductBottomSheet extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          product.name,
+                          product.title,
                           style: const TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
@@ -84,7 +86,7 @@ class ProductBottomSheet extends StatelessWidget {
                           const Icon(Icons.star, color: Colors.amber, size: 18),
                           const SizedBox(width: 4),
                           Text(
-                            product.rating.toStringAsFixed(1),
+                            '4.5',
                             style: const TextStyle(fontWeight: FontWeight.w700),
                           ),
                         ],
@@ -93,7 +95,7 @@ class ProductBottomSheet extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    product.category,
+                    product.category.name,
                     style: TextStyle(
                       color: Colors.grey.shade600,
                       fontWeight: FontWeight.w600,
@@ -110,17 +112,15 @@ class ProductBottomSheet extends StatelessWidget {
                           color: Color(0xFF2563EB),
                         ),
                       ),
-                      if (product.oldPrice != null) ...[
-                        const SizedBox(width: 12),
-                        Text(
-                          '\$${product.oldPrice!.toStringAsFixed(2)}',
-                          style: const TextStyle(
-                            fontSize: 16,
-                            color: Colors.grey,
-                            decoration: TextDecoration.lineThrough,
-                          ),
+                      const SizedBox(width: 12),
+                      Text(
+                        '\$${(product.price + 25).toStringAsFixed(2)}',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: Colors.grey,
+                          decoration: TextDecoration.lineThrough,
                         ),
-                      ],
+                      ),
                     ],
                   ),
                   const SizedBox(height: 16),

@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../model/product_model.dart';
-import '../provider/product_provider.dart';
+import '../model/new_product_model.dart';
+import '../provider/new_product_provider.dart';
 import 'product_bottom_sheet.dart';
 
 class ProductCard extends StatelessWidget {
-  final ProductModel product;
+  final NewProductModel product;
 
   const ProductCard({super.key, required this.product});
 
   @override
   Widget build(BuildContext context) {
-    final productProvider = context.watch<ProductProvider>();
+    final productProvider = context.watch<NewProductProvider>();
+    final isWishlisted = productProvider.isInWishlist(product.id);
 
     return InkWell(
       borderRadius: BorderRadius.circular(18),
@@ -41,7 +42,9 @@ class ProductCard extends StatelessWidget {
                     ),
                     child: SizedBox.expand(
                       child: Image.network(
-                        product.imageUrl,
+                        product.images.isNotEmpty
+                            ? product.images.first
+                            : 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&q=80&w=400',
                         fit: BoxFit.cover,
                         errorBuilder: (context, error, stackTrace) {
                           return Container(
@@ -65,10 +68,14 @@ class ProductCard extends StatelessWidget {
                       child: IconButton(
                         padding: EdgeInsets.zero,
                         iconSize: 18,
-                        onPressed: () {},
+                        onPressed: () {
+                          context.read<NewProductProvider>().toggleWishlist(
+                            product,
+                          );
+                        },
                         icon: Icon(
-                          Icons.favorite_border,
-                          color: Colors.black87,
+                          isWishlisted ? Icons.favorite : Icons.favorite_border,
+                          color: isWishlisted ? Colors.red : Colors.black87,
                         ),
                       ),
                     ),
@@ -102,7 +109,7 @@ class ProductCard extends StatelessWidget {
                       const Icon(Icons.star, color: Colors.amber, size: 14),
                       const SizedBox(width: 4),
                       Text(
-                        product.rating.toStringAsFixed(1),
+                        '4.5',
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
@@ -112,7 +119,7 @@ class ProductCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    product.name,
+                    product.title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -131,17 +138,15 @@ class ProductCard extends StatelessWidget {
                           fontSize: 15,
                         ),
                       ),
-                      if (product.oldPrice != null) ...[
-                        const SizedBox(width: 6),
-                        Text(
-                          '\$${product.oldPrice!.toStringAsFixed(2)}',
-                          style: const TextStyle(
-                            color: Colors.grey,
-                            decoration: TextDecoration.lineThrough,
-                            fontSize: 12,
-                          ),
+                      const SizedBox(width: 6),
+                      Text(
+                        '\$${(product.price + 25).toStringAsFixed(2)}',
+                        style: const TextStyle(
+                          color: Colors.grey,
+                          decoration: TextDecoration.lineThrough,
+                          fontSize: 12,
                         ),
-                      ],
+                      ),
                     ],
                   ),
                 ],

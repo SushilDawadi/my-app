@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:my_app/provider/new_product_provider.dart';
+
 import 'package:provider/provider.dart';
 
 import 'app/aura_app.dart';
-import 'provider/product_provider.dart';
 
 void main() {
   runApp(
     MultiProvider(
-      providers: [ChangeNotifierProvider(create: (_) => ProductProvider())],
+      providers: [ChangeNotifierProvider(create: (_) => NewProductProvider())],
       child: const AuraApp(),
     ),
   );

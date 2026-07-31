@@ -3,13 +3,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
 import 'package:my_app/app/aura_app.dart';
-import 'package:my_app/provider/product_provider.dart';
+import 'package:my_app/provider/new_product_provider.dart';
 
 void main() {
   testWidgets('App loads the home shell', (WidgetTester tester) async {
     await tester.pumpWidget(
       MultiProvider(
-        providers: [ChangeNotifierProvider(create: (_) => ProductProvider())],
+        providers: [
+          ChangeNotifierProvider(create: (_) => NewProductProvider()),
+        ],
         child: const AuraApp(),
       ),
     );
