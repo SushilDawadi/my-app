@@ -14,6 +14,7 @@ class ProductCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final productProvider = context.watch<NewProductProvider>();
     final isWishlisted = productProvider.isInWishlist(product.id);
+    final isInCart = productProvider.isInCart(product.id);
 
     return InkWell(
       borderRadius: BorderRadius.circular(18),
@@ -88,10 +89,16 @@ class ProductCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                       child: InkWell(
                         borderRadius: BorderRadius.circular(10),
-                        onTap: () => ProductBottomSheet.show(context, product),
-                        child: const Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Icon(Icons.add, color: Colors.white, size: 18),
+                        onTap: () {
+                          context.read<NewProductProvider>().toggleCart(product);
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: Icon(
+                            isInCart ? Icons.check : Icons.add,
+                            color: Colors.white,
+                            size: 18,
+                          ),
                         ),
                       ),
                     ),
