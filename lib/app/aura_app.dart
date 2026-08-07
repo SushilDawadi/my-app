@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../provider/auth_provider.dart';
+import '../screens/login_screen.dart';
 import '../screens/main_shell.dart';
 
 class AuraApp extends StatelessWidget {
@@ -24,7 +27,13 @@ class AuraApp extends StatelessWidget {
           centerTitle: true,
         ),
       ),
-      home: const MainShell(),
+      home: Consumer<AuthProvider>(
+        builder: (context, auth, _) {
+          return auth.isAuthenticated
+              ? const MainShell()
+              : const LoginScreen();
+        },
+      ),
     );
   }
 }

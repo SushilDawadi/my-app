@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'cart_screen.dart';
 import 'category_screen.dart';
-import 'empty_page.dart';
 import 'home_screen.dart';
+import 'profile_screen.dart';
 import 'wishlist_screen.dart';
 
 class MainShell extends StatefulWidget {
@@ -21,7 +21,7 @@ class _MainShellState extends State<MainShell> {
     const CategoryScreen(),
     const CartScreen(),
     const WishlistScreen(),
-    const EmptyPage(title: 'Profile', icon: Icons.person_outline),
+    const ProfileScreen(),
   ];
 
   @override
